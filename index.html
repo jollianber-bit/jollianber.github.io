@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Page</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css?family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link 
+    rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+    crossorigin="anonymous"
+  >
+
+  <style>
+    body {
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+      background: linear-gradient(135deg, #f9d423, #ff4e50);
+      color: #fff;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .content {
+      z-index: 2;
+    }
+
+    #preloader {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinner div {
+      background-color: #fff;
+      height: 40px;
+      width: 6px;
+      display: inline-block;
+      margin: 2px;
+      animation: stretchdelay 1.2s infinite ease-in-out;
+    }
+
+    @keyframes stretchdelay {
+      0%, 40%, 100% { transform: scaleY(0.4); }
+      20% { transform: scaleY(1.0); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner">
+      <div class="rect1"></div>
+      <div class="rect2"></div>
+      <div class="rect3"></div>
+      <div class="rect4"></div>
+      <div class="rect5"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <header>
+      <h2 id="title">All the notes I shared started to sound like they were about you🫵,all the parinig were meant for you🫶 and i want to ask you one thing.
+      </h2>
+      <h4 id="desc">can i get to know you better?:</h4>
+    </header>
+    <button id="yes" class="btn btn-danger btn-lg">Yes ❤️</button>
+    <button id="no" class="btn btn-info btn-lg">No 😢</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+  <script>
+    // Hide preloader after 2 seconds
+    $(window).on("load", function() {
+      setTimeout(() => {
+        $("#preloader").fadeOut("slow");
+      }, 2000);
+    });
+
+    // Buttons
+    $("#yes").on("click", () => {
+      Swal.fire("yeyyyyWHAHAHHA!", "paldooo🫶🫶 ❤️", "success");
+    });
+
+    $("#no").on("click", () => {
+      Swal.fire("aray mo!", " okay²😢", "error");
+    });
+
+    // Optional sound effect
+    function loadSound() {
+      const audio = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+      audio.play();
+    }
+
+    // Play sound on load
+    window.onload = loadSound;
+  </script>
+</body>
+</html>
